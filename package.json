@@ -1,0 +1,47 @@
+{
+  "name": "heltervisuals",
+  "version": "1.0.0",
+  "description": "HelterVisuals Launcher",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "build-exe": "electron-builder --win portable",
+    "server": "node server/server.js",
+    "postinstall": "cd server && npm install"
+  },
+  "author": "HelterVisuals",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.heltervisuals.launcher",
+    "productName": "HelterVisuals Launcher",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "keygen.js",
+      "renderer/**/*",
+      "sources/**/*",
+      "assets/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "HelterVisuals-Launcher.exe"
+    }
+  }
+}

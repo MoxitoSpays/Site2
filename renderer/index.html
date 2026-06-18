@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HV Launcher</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- AUTH SCREEN -->
+  <div id="auth-screen" class="screen active">
+    <div class="auth-bg">
+      <div class="bg-hv-logo" aria-hidden="true">HV</div>
+    </div>
+    <div class="auth-container">
+      <div class="auth-logo">
+        <div class="logo-circle">HV</div>
+        <h1>HelterVisuals</h1>
+        <p class="auth-subtitle">Minecraft Launcher</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Вход</button>
+        <button class="auth-tab" data-tab="register">Регистрация</button>
+      </div>
+
+      <form id="login-form" class="auth-form active">
+        <div class="input-group">
+          <label>Логин</label>
+          <input type="text" id="login-username" placeholder="Введите логин" autocomplete="username">
+        </div>
+        <div class="input-group">
+          <label>Пароль</label>
+          <input type="password" id="login-password" placeholder="Введите пароль" autocomplete="current-password">
+        </div>
+        <p class="auth-error" id="login-error"></p>
+        <button type="submit" class="btn-primary glow">Войти</button>
+      </form>
+
+      <form id="register-form" class="auth-form">
+        <div class="input-group">
+          <label>Логин</label>
+          <input type="text" id="reg-username" placeholder="Придумайте логин" autocomplete="username">
+        </div>
+        <div class="input-group">
+          <label>Пароль</label>
+          <input type="password" id="reg-password" placeholder="Придумайте пароль" autocomplete="new-password">
+        </div>
+        <div class="input-group">
+          <label>Повторите пароль</label>
+          <input type="password" id="reg-password2" placeholder="Повторите пароль" autocomplete="new-password">
+        </div>
+        <p class="auth-error" id="register-error"></p>
+        <button type="submit" class="btn-primary glow">Зарегистрироваться</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAIN LAUNCHER -->
+  <div id="launcher-screen" class="screen">
+    <div class="bg-hv-logo launcher-bg-logo" aria-hidden="true">HV</div>
+    <!-- Titlebar -->
+    <div class="titlebar">
+      <span class="titlebar-title">HV Launcher</span>
+      <div class="titlebar-controls">
+        <button class="tb-btn" id="btn-minimize">─</button>
+        <button class="tb-btn" id="btn-maximize">□</button>
+        <button class="tb-btn tb-close" id="btn-close">✕</button>
+      </div>
+    </div>
+
+    <div class="launcher-body">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="user-profile">
+          <div class="avatar" id="user-avatar">HV</div>
+          <span class="username" id="sidebar-username">User</span>
+          <span class="user-status" id="sidebar-sub">
+            <span class="crown">♛</span> Нет подписки
+          </span>
+        </div>
+
+        <nav class="nav-menu">
+          <button class="nav-item active" data-page="home">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+            Главная
+          </button>
+          <button class="nav-item" data-page="settings">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+            Настройки
+          </button>
+          <button class="nav-item" data-page="account">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+            Аккаунт
+          </button>
+          <button class="nav-item" data-page="support">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>
+            Поддержка
+          </button>
+          <button class="nav-item admin-only hidden" data-page="admin">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg>
+            Админ
+          </button>
+        </nav>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- HOME -->
+        <section class="page active" id="page-home">
+          <div class="home-layout">
+            <div class="home-spacer"></div>
+
+            <div class="home-bottom">
+              <div class="home-text-block">
+                <h1 class="game-title">Minecraft</h1>
+                <p class="game-subtitle">Добро пожаловать в HV Launcher</p>
+
+                <div class="version-selector">
+                  <div class="version-buttons">
+                    <button class="version-btn" data-version="1.21.4">
+                      <span class="v-name">1.21.4</span>
+                      <span class="v-req">Default</span>
+                    </button>
+                    <button class="version-btn" data-version="1.21.8">
+                      <span class="v-name">1.21.8</span>
+                      <span class="v-req">Deluxe</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="ready-status" id="launch-status">
+                  <span class="dot green"></span>
+                  <span id="status-text">Игра готова к запуску</span>
+                </div>
+              </div>
+
+              <div class="action-buttons">
+                <button class="action-btn launch-btn" id="btn-launch">
+                  <div class="btn-hv-logo" aria-hidden="true">HV</div>
+                  <div class="btn-text">
+                    <span class="btn-title">Играть</span>
+                    <span class="btn-sub">Нажми HV — запуск Minecraft</span>
+                  </div>
+                  <span class="btn-arrow">→</span>
+                </button>
+                <button class="action-btn sub-btn" id="btn-goto-account">
+                  <div class="btn-icon crown-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 16L3 6l5.5 5L12 4l3.5 7L21 6l-2 10H5zm2.7-2h8.6l1.1-5.4-2.9 2.6L12 8.5 8.5 11.2 6.6 8.6 7.7 14z"/></svg>
+                  </div>
+                  <div class="btn-text">
+                    <span class="btn-title">Активировать подписку</span>
+                    <span class="btn-sub">Получите доступ ко всем функциям</span>
+                  </div>
+                  <span class="btn-arrow">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="page" id="page-settings">
+          <h2 class="page-title">Настройки</h2>
+          <div class="settings-card admin-only">
+            <h3>Папка с сурсами</h3>
+            <p class="settings-desc">Укажите папку, куда вы положите свои файлы для запуска. Лаунчер ищет launch.bat, start.bat, run.bat, .jar или .exe</p>
+            <div class="path-display">
+              <input type="text" id="sources-path" readonly placeholder="Путь не указан">
+              <button class="btn-secondary" id="btn-browse-sources">Обзор</button>
+            </div>
+            <p class="hint">По умолчанию: папка <code>sources</code> в директории лаунчера. Можно создать подпапки <code>1.21.4</code> и <code>1.21.8</code></p>
+          </div>
+          <div class="settings-card">
+            <h3>Аккаунт</h3>
+            <button class="btn-secondary" id="btn-logout">Выйти из аккаунта</button>
+          </div>
+        </section>
+
+        <!-- ACCOUNT -->
+        <section class="page" id="page-account">
+          <h2 class="page-title">Аккаунт</h2>
+
+          <div class="account-info-card">
+            <div class="acc-row">
+              <span class="acc-label">Логин</span>
+              <span class="acc-value" id="acc-username">—</span>
+            </div>
+            <div class="acc-row">
+              <span class="acc-label">Подписка</span>
+              <span class="acc-value" id="acc-subscription">Нет</span>
+            </div>
+            <div class="acc-row">
+              <span class="acc-label">Осталось</span>
+              <span class="acc-value" id="acc-days">—</span>
+            </div>
+            <div class="acc-row">
+              <span class="acc-label">Дата регистрации</span>
+              <span class="acc-value" id="acc-created">—</span>
+            </div>
+          </div>
+
+          <div class="activate-card">
+            <h3>Сменить логин и пароль</h3>
+            <p class="settings-desc">Для смены данных введите текущий пароль. Новый логин или пароль можно оставить пустым — тогда они не изменятся.</p>
+
+            <div class="input-group">
+              <label>Текущий пароль</label>
+              <input type="password" id="cred-current-password" placeholder="Текущий пароль" autocomplete="current-password">
+            </div>
+            <div class="input-group">
+              <label>Новый логин</label>
+              <input type="text" id="cred-new-username" placeholder="Оставьте пустым, если не меняете" autocomplete="username">
+            </div>
+            <div class="input-group">
+              <label>Новый пароль</label>
+              <input type="password" id="cred-new-password" placeholder="Оставьте пустым, если не меняете" autocomplete="new-password">
+            </div>
+            <p class="auth-error" id="cred-error"></p>
+            <button class="btn-primary glow" id="btn-save-credentials">Сохранить изменения</button>
+          </div>
+
+          <div class="activate-card">
+            <h3>Активировать ключ</h3>
+            <p class="settings-desc">Введите ключ формата: Helteriks-Default-xxxxx или Helteriks-Deluxe-xxxxx</p>
+
+            <div class="key-type-selector">
+              <button class="key-type-btn active" data-type="default">Default</button>
+              <button class="key-type-btn" data-type="deluxe">Deluxe</button>
+            </div>
+
+            <div class="input-group">
+              <input type="text" id="key-input" placeholder="Helteriks-Default-xxxxxxxxxx">
+            </div>
+            <p class="auth-error" id="key-error"></p>
+            <button class="btn-primary glow" id="btn-activate-key">Активировать ключ</button>
+          </div>
+        </section>
+
+        <!-- SUPPORT -->
+        <section class="page" id="page-support">
+          <h2 class="page-title">Поддержка</h2>
+          <div class="settings-card">
+            <h3>Нужна помощь?</h3>
+            <p class="settings-desc">Если у вас возникли проблемы с лаунчером, активацией ключа или запуском — обратитесь в поддержку.</p>
+            <div class="support-info">
+              <p>Telegram: <strong>@HelterVisuals</strong></p>
+              <p>Discord: <strong>discord.gg/heltervisuals</strong></p>
+            </div>
+          </div>
+          <div class="settings-card">
+            <h3>FAQ</h3>
+            <div class="faq-item">
+              <strong>Как активировать ключ?</strong>
+              <p>Перейдите в раздел «Аккаунт», выберите тип ключа (Default/Deluxe), вставьте ключ и нажмите «Активировать».</p>
+            </div>
+            <div class="faq-item">
+              <strong>Какая подписка для какой версии?</strong>
+              <p>Default — версия 1.21.4. Deluxe — версии 1.21.4 и 1.21.8.</p>
+            </div>
+            <div class="faq-item">
+              <strong>Как запустить свои сурсы?</strong>
+              <p>Положите файлы в папку sources (или укажите свою папку в Настройках). Создайте launch.bat для запуска.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ADMIN -->
+        <section class="page admin-only" id="page-admin">
+          <h2 class="page-title">Админ-панель</h2>
+
+          <div class="settings-card">
+            <h3>Генератор подписки</h3>
+            <p class="settings-desc">Выбери тип и срок — получишь текст ключа. Скопируй и вставь в разделе «Аккаунт → Активировать ключ».</p>
+
+            <div class="gen-section">
+              <span class="gen-label">Тип подписки</span>
+              <div class="key-type-selector">
+                <button class="gen-type-btn key-type-btn active" data-type="default">Default</button>
+                <button class="gen-type-btn key-type-btn" data-type="deluxe">Deluxe</button>
+              </div>
+            </div>
+
+            <div class="gen-section">
+              <span class="gen-label">Срок</span>
+              <div class="gen-duration-row">
+                <button class="gen-duration-btn active" data-duration="7">7 дней</button>
+                <button class="gen-duration-btn" data-duration="30">30 дней</button>
+                <button class="gen-duration-btn" data-duration="90">90 дней</button>
+                <button class="gen-duration-btn" data-duration="365">365 дней</button>
+                <button class="gen-duration-btn" data-duration="forever">Навсегда</button>
+              </div>
+            </div>
+
+            <button class="btn-primary glow" id="btn-generate-key">Сгенерировать ключ</button>
+
+            <div class="generated-key-block" id="generated-key-block" style="display:none">
+              <span class="gen-label">Ключ для вставки</span>
+              <textarea id="generated-key-output" readonly rows="2"></textarea>
+              <button class="btn-secondary" id="btn-copy-generated-key">Копировать ключ</button>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <h3>Создать ключи</h3>
+            <div class="admin-form">
+              <div class="form-row">
+                <label>Тип подписки</label>
+                <select id="admin-key-type">
+                  <option value="default">Default</option>
+                  <option value="deluxe">Deluxe</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label>Срок</label>
+                <select id="admin-key-duration">
+                  <option value="7">7 дней</option>
+                  <option value="30">30 дней</option>
+                  <option value="90">90 дней</option>
+                  <option value="365">365 дней</option>
+                  <option value="forever">Навсегда</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label>Количество</label>
+                <input type="number" id="admin-key-count" value="1" min="1" max="50">
+              </div>
+              <button class="btn-primary glow" id="btn-create-keys">Создать ключи</button>
+            </div>
+          </div>
+
+          <div class="settings-card" id="created-keys-block" style="display:none">
+            <h3>Созданные ключи</h3>
+            <div class="keys-list" id="created-keys-list"></div>
+            <button class="btn-secondary" id="btn-copy-keys">Копировать все</button>
+          </div>
+
+          <div class="settings-card">
+            <h3>Все пользователи</h3>
+            <p class="settings-desc">Список зарегистрированных аккаунтов, подписки, онлайн-статус и активность в игре.</p>
+            <button class="btn-secondary" id="btn-refresh-users">Обновить список</button>
+            <div class="users-table" id="all-users-table"></div>
+          </div>
+
+          <div class="settings-card">
+            <h3>Все ключи</h3>
+            <button class="btn-secondary" id="btn-refresh-keys">Обновить список</button>
+            <div class="keys-table" id="all-keys-table"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="footer">
+      <span>© HV Launcher 2024 • Все права защищены</span>
+      <span class="footer-logo">HV</span>
+    </footer>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+  <script src="key-generator.js"></script>
+</body>
+</html>
